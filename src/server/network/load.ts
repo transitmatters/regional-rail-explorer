@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 import tmp from "tmp";
-import { extract } from "tar";
+import { extractSync } from "tar";
 import { parse } from "csv-parse/sync";
 import { camelize } from "@ridi/object-case-converter";
 
@@ -19,7 +19,7 @@ import {
 const uncompressArchiveToTmpDirectory = (archivePath: string) => {
     const { name: tmpDir } = tmp.dirSync();
     const [archivePrettyName] = path.basename(archivePath).split(".");
-    extract({ file: archivePath, sync: true, cwd: tmpDir });
+    extractSync({ file: archivePath, cwd: tmpDir });
     return path.join(tmpDir, archivePrettyName);
 };
 
